@@ -1,0 +1,4 @@
+R² gain of LSTM over Wiener: +21.9% -> MET (target: +10%)
+Wiener speed: 0.038 ms/bin -> MET
+LSTM speed:   0.159 ms/bin -> MET
+LSTM uses 17.5x the parameters (63,618 vs 3,642) for a +21.9% change in R²

@@ -23,6 +23,23 @@ Both models get identical inputs, targets, splits and metrics.
 - **Speed:** each model predicts a 100 ms bin in under 100 ms
 - **Complexity:** accuracy gain weighed against the extra parameters
 
+## Results
+
+The LSTM was clearly more accurate than the Wiener filter, and both models met every success criterion. Full write-up: [report/report.pdf](report/report.pdf).
+
+| Model | Test R² | RMSE | Time per 100 ms bin | Parameters |
+|---|---|---|---|---|
+| Wiener filter | 0.723 | 91.2 | 0.038 ms | 3,642 |
+| LSTM | 0.881 | 59.4 | 0.159 ms | 63,618 |
+
+- **Accuracy: met.** LSTM R² is 21.9% higher than the Wiener filter (target: +10%); RMSE is about 35% lower.
+- **Speed: met.** Both models predict a bin in well under 1 ms (limit: 100 ms).
+- **Complexity: worth it.** The LSTM has about 17x the parameters but is still a small, fast model.
+
+![Predicted vs actual hand velocity](results/predicted_vs_actual.png)
+
+*Actual hand velocity (black) vs. the Wiener filter (gray) and LSTM (blue) on three test trials.*
+
 ## Repo structure
 
 ```
@@ -35,7 +52,9 @@ Both models get identical inputs, targets, splits and metrics.
 ├── notebooks/
 │   └── BCI_Decoder_Comparison.ipynb   # same pipeline as a Colab notebook
 ├── data/                # dataset is downloaded here (not committed)
-├── results/             # outputs are saved here (not committed)
+├── results/             # results table, success criteria and plots
+├── report/
+│   └── report.pdf       # final project report
 └── requirements.txt
 ```
 
@@ -48,7 +67,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-The first run downloads the MC_Maze training file (a few hundred MB) into `data/`. A GPU is used if available, but the LSTM is small enough to train on a laptop CPU.
+This regenerates everything in `results/`. The first run downloads the MC_Maze training file (a few hundred MB) into `data/`. A GPU is used if available, but the LSTM is small enough to train on a laptop CPU.
 
 ## Outputs (`results/`)
 

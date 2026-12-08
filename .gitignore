@@ -3,10 +3,6 @@ data/*
 !data/.gitkeep
 *.nwb
 
-# Generated results
-results/*
-!results/.gitkeep
-
 # Python
 __pycache__/
 *.pyc
@@ -16,4 +12,5 @@ venv/
 
 # Editors / OS
 .vscode/
+.github/modernize/
 .DS_Store

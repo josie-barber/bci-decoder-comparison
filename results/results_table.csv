@@ -1,0 +1,3 @@
+,R²,RMSE,ms per bin,parameters
+Wiener filter,0.723,91.199,0.038,3642
+LSTM,0.881,59.375,0.159,63618

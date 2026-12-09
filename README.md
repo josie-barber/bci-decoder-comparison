@@ -25,7 +25,7 @@ Both models get identical inputs, targets, splits and metrics.
 
 ## Results
 
-The LSTM was clearly more accurate than the Wiener filter, and both models met every success criterion. Full write-up: [report/report.pdf](report/report.pdf).
+The LSTM was clearly more accurate than the Wiener filter, and both models met every success criterion.
 
 | Model | Test R² | RMSE | Time per 100 ms bin | Parameters |
 |---|---|---|---|---|
@@ -53,8 +53,6 @@ The LSTM was clearly more accurate than the Wiener filter, and both models met e
 │   └── BCI_Decoder_Comparison.ipynb   # same pipeline as a Colab notebook
 ├── data/                # dataset is downloaded here (not committed)
 ├── results/             # results table, success criteria and plots
-├── report/
-│   └── report.pdf       # final project report
 └── requirements.txt
 ```
 
